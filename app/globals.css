@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 245 247 252;
+  --foreground: 17 24 39;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: 10 14 26;
+    --foreground: 243 244 246;
+  }
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  color: rgb(var(--foreground));
+  background: rgb(var(--background));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 9999px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+}
+
+/* Markdown content styling inside chat bubbles */
+.prose-chat p {
+  margin: 0.25rem 0;
+  line-height: 1.55;
+}
+.prose-chat ul,
+.prose-chat ol {
+  margin: 0.4rem 0 0.4rem 1.1rem;
+}
+.prose-chat li {
+  margin: 0.15rem 0;
+}
+.prose-chat code {
+  background: rgba(148, 163, 184, 0.18);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+  font-size: 0.85em;
+}
+.prose-chat pre {
+  background: rgba(15, 23, 42, 0.85);
+  color: #f1f5f9;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  font-size: 0.85em;
+}
+.prose-chat pre code {
+  background: transparent;
+  padding: 0;
+}
+.prose-chat a {
+  color: #2f63ff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  word-break: break-all;
+}
+.prose-chat a:hover {
+  color: #1438dc;
+}
+.prose-chat strong {
+  font-weight: 600;
+}
+
+/* Animated gradient background for hero */
+.gradient-hero {
+  background: linear-gradient(
+    120deg,
+    #1947f5 0%,
+    #6d28d9 25%,
+    #db2777 50%,
+    #f97316 75%,
+    #1947f5 100%
+  );
+  background-size: 300% 300%;
+  animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Premium gradient for user message bubbles */
+.gradient-user-bubble {
+  background: linear-gradient(135deg, #2f63ff 0%, #6d28d9 60%, #db2777 100%);
+}
+
+/* Subtle dot-pattern backdrop for chat messages area */
+.chat-dot-bg {
+  background-image: radial-gradient(
+    rgba(100, 116, 139, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+@media (prefers-color-scheme: dark) {
+  .chat-dot-bg {
+    background-image: radial-gradient(
+      rgba(148, 163, 184, 0.12) 1px,
+      transparent 1px
+    );
+  }
+}
+
+/* Gradient border wrapper — use as a wrapping div around the chat card */
+.gradient-ring {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    rgba(47, 99, 255, 0.45),
+    rgba(109, 40, 217, 0.35),
+    rgba(219, 39, 119, 0.45)
+  );
+  padding: 1px;
+  box-shadow:
+    0 25px 70px -20px rgba(47, 99, 255, 0.35),
+    0 12px 40px -15px rgba(219, 39, 119, 0.25);
+}
+
+/* Animated glow halo for focused input */
+.input-glow:focus-within {
+  box-shadow:
+    0 0 0 3px rgba(47, 99, 255, 0.12),
+    0 8px 24px -8px rgba(47, 99, 255, 0.35);
+}
+
+/* Shimmer animation for the send button */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.send-shimmer {
+  background: linear-gradient(
+    100deg,
+    #2f63ff 0%,
+    #6d28d9 25%,
+    #db2777 50%,
+    #6d28d9 75%,
+    #2f63ff 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 4s ease infinite;
+}
+
+/* Soft glow pulse for the online indicator */
+@keyframes onlinePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+}
+.online-pulse {
+  animation: onlinePulse 2s ease-in-out infinite;
+}
+
+/* Achievements marquee */
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker {
+  animation: tickerScroll 35s linear infinite;
+}
